@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>💕 Кроссворд для Алёны 💕</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💕</text></svg>" />
+
+    <style>
+        /* ---------- Reset & Base ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Roboto', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(145deg, #fff5f7 0%, #ffe8ee 40%, #ffd6e0 100%);
+            padding: 20px;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* ---------- Floating Hearts ---------- */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart-float {
+            position: absolute;
+            font-size: 22px;
+            opacity: 0.25;
+            animation: floatHeart 18s infinite linear;
+            color: #ff6b9d;
+        }
+
+        .heart-float:nth-child(1) {
+            left: 5%;
+            animation-delay: 0s;
+            font-size: 28px;
+            opacity: 0.20;
+        }
+        .heart-float:nth-child(2) {
+            left: 15%;
+            animation-delay: 3s;
+            font-size: 18px;
+            opacity: 0.30;
+        }
+        .heart-float:nth-child(3) {
+            left: 25%;
+            animation-delay: 6s;
+            font-size: 34px;
+            opacity: 0.15;
+        }
+        .heart-float:nth-child(4) {
+            left: 38%;
+            animation-delay: 1.5s;
+            font-size: 20px;
+            opacity: 0.25;
+        }
+        .heart-float:nth-child(5) {
+            left: 50%;
+            animation-delay: 4.5s;
+            font-size: 30px;
+            opacity: 0.18;
+        }
+        .heart-float:nth-child(6) {
+            left: 62%;
+            animation-delay: 7.5s;
+            font-size: 16px;
+            opacity: 0.32;
+        }
+        .heart-float:nth-child(7) {
+            left: 75%;
+            animation-delay: 2.2s;
+            font-size: 26px;
+            opacity: 0.20;
+        }
+        .heart-float:nth-child(8) {
+            left: 88%;
+            animation-delay: 5.8s;
+            font-size: 32px;
+            opacity: 0.15;
+        }
+        .heart-float:nth-child(9) {
+            left: 42%;
+            animation-delay: 8.3s;
+            font-size: 14px;
+            opacity: 0.35;
+        }
+        .heart-float:nth-child(10) {
+            left: 68%;
+            animation-delay: 1.2s;
+            font-size: 24px;
+            opacity: 0.22;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(110vh) rotate(0deg) scale(0.8);
+                opacity: 0.1;
+            }
+            15% {
+                opacity: 0.35;
+            }
+            85% {
+                opacity: 0.35;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(720deg) scale(1.2);
+                opacity: 0.0;
+            }
+        }
+
+        /* ---------- Main Glass Container ---------- */
+        .main-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 720px;
+            background: rgba(255, 255, 255, 0.28);
+            backdrop-filter: blur(24px) saturate(1.4);
+            -webkit-backdrop-filter: blur(24px) saturate(1.4);
+            border-radius: 48px;
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            box-shadow: 0 30px 80px rgba(255, 107, 157, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 -1px 0 rgba(255, 255, 255, 0.2);
+            padding: 36px 30px 44px;
+            transition: all 0.3s ease;
+        }
+
+        .main-container::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 48px;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.05) 40%, rgba(255, 255, 255, 0.0) 60%, rgba(255, 255, 255, 0.4) 100%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        /* ---------- Header ---------- */
+        .header {
+            text-align: center;
+            margin-bottom: 28px;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #d43f6b, #ff6b9d, #ff8aae);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 1px;
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+
+        .header .sub {
+            font-size: 16px;
+            color: #8e4a6a;
+            margin-top: 4px;
+            opacity: 0.85;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        .header .sub span {
+            font-weight: 600;
+            color: #c43a6a;
+        }
+
+        /* ---------- Grid ---------- */
+        .crossword-grid {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            margin: 18px 0 30px;
+            padding: 8px 0;
+        }
+
+        .grid-row {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .cell-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .cell-number {
+            font-size: 12px;
+            font-weight: 600;
+            color: #b06a84;
+            letter-spacing: 0.5px;
+            opacity: 0.7;
+            height: 18px;
+            user-select: none;
+        }
+
+        .cell {
+            width: 58px;
+            height: 58px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1.5px solid rgba(255, 255, 255, 0.6);
+            box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.5), 0 4px 16px rgba(255, 107, 157, 0.10);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 700;
+            color: #4a1a2e;
+            text-transform: uppercase;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            position: relative;
+            font-family: 'Georgia', serif;
+            letter-spacing: 1px;
+            -webkit-touch-callout: none;
+            user-select: none;
+        }
+
+        .cell:active {
+            transform: scale(0.96);
+        }
+
+        .cell.filled {
+            background: rgba(255, 215, 225, 0.55);
+            border-color: #ff8aae;
+            box-shadow: 0 0 20px rgba(255, 107, 157, 0.20), inset 0 0 20px rgba(255, 200, 215, 0.3);
+            color: #b8325e;
+            cursor: default;
+            animation: popFilled 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .cell.filled::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.0) 60%);
+            pointer-events: none;
+        }
+
+        .cell.wrong {
+            animation: shake 0.45s ease;
+            border-color: #ff6b6b;
+            background: rgba(255, 100, 100, 0.15);
+        }
+
+        .cell.highlight {
+            border-color: #ff8aae;
+            box-shadow: 0 0 30px rgba(255, 107, 157, 0.25);
+        }
+
+        @keyframes popFilled {
+            0% {
+                transform: scale(0.7);
+                opacity: 0.4;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            20% {
+                transform: translateX(-8px);
+            }
+            40% {
+                transform: translateX(8px);
+            }
+            60% {
+                transform: translateX(-5px);
+            }
+            80% {
+                transform: translateX(5px);
+            }
+        }
+
+        .row-separator {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin: -2px 0 2px;
+            font-size: 22px;
+            color: #ff6b9d;
+            opacity: 0.6;
+            letter-spacing: 4px;
+            user-select: none;
+        }
+
+        .row-separator .line {
+            width: 40px;
+            height: 1.5px;
+            background: linear-gradient(90deg, transparent, #ff8aae, transparent);
+            border-radius: 2px;
+        }
+
+        /* ---------- Clues ---------- */
+        .clues-section {
+            margin: 14px 0 22px;
+            padding: 18px 20px 14px;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+        }
+
+        .clues-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #7a4a62;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+            opacity: 0.8;
+            text-align: center;
+        }
+
+        .clues-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px 18px;
+        }
+
+        .clue-item {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            font-size: 14px;
+            color: #4a2a3a;
+            padding: 4px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.2s ease;
+            cursor: pointer;
+            -webkit-tap-highlight-color: rgba(255, 107, 157, 0.2);
+        }
+
+        .clue-item:active {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+        }
+
+        .clue-item .num {
+            font-weight: 700;
+            color: #d45a82;
+            font-size: 13px;
+            min-width: 22px;
+        }
+
+        .clue-item .text {
+            font-weight: 400;
+            line-height: 1.4;
+        }
+
+        .clue-item.solved {
+            opacity: 0.5;
+            text-decoration: line-through;
+            text-decoration-color: #ff6b9d;
+        }
+
+        .clue-item.solved .num {
+            color: #8a8a8a;
+        }
+
+        /* ---------- Progress ---------- */
+        .progress-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin: 8px 0 4px;
+            padding: 0 4px;
+        }
+
+        .progress-bar-bg {
+            flex: 1;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.35);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #ff8aae, #ff6b9d, #d43f6b);
+            transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .progress-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: #7a4a62;
+            min-width: 52px;
+            text-align: right;
+            opacity: 0.8;
+        }
+
+        /* ---------- Reset button ---------- */
+        .reset-btn {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 30px;
+            padding: 8px 20px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #7a4a62;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: inherit;
+            letter-spacing: 0.3px;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .reset-btn:active {
+            transform: scale(0.94);
+        }
+
+        /* ---------- Hidden input for mobile ---------- */
+        #hiddenInput {
+            position: absolute;
+            left: -9999px;
+            top: -9999px;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+            pointer-events: none;
+            z-index: -1000;
+        }
+
+        /* ---------- Modal (Congratulations) ---------- */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(16px) saturate(1.2);
+            -webkit-backdrop-filter: blur(16px) saturate(1.2);
+            padding: 30px;
+            animation: fadeInModal 0.6s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        @keyframes fadeInModal {
+            0% {
+                opacity: 0;
+                transform: scale(0.92);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .modal-card {
+            max-width: 560px;
+            width: 100%;
+            background: rgba(255, 248, 250, 0.55);
+            backdrop-filter: blur(32px) saturate(1.6);
+            -webkit-backdrop-filter: blur(32px) saturate(1.6);
+            border-radius: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 40px 100px rgba(255, 107, 157, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+            padding: 48px 40px 44px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modal-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 60px;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0.3) 100%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .modal-hearts {
+            font-size: 48px;
+            margin-bottom: 8px;
+            animation: pulseHearts 1.8s ease-in-out infinite;
+        }
+
+        @keyframes pulseHearts {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.12);
+            }
+        }
+
+        .modal-title {
+            font-size: 22px;
+            font-weight: 400;
+            color: #7a4a62;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+            font-family: 'Georgia', serif;
+        }
+
+        .modal-title strong {
+            color: #c43a6a;
+            font-weight: 700;
+        }
+
+        .modal-big-text {
+            font-size: 56px;
+            font-weight: 900;
+            line-height: 1.2;
+            letter-spacing: 4px;
+            background: linear-gradient(135deg, #d43f6b, #ff6b9d, #ff8aae, #d43f6b);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmerText 3s ease-in-out infinite;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            margin: 8px 0 16px;
+        }
+
+        @keyframes shimmerText {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .modal-sub {
+            font-size: 18px;
+            color: #8e4a6a;
+            margin: 12px 0 20px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        .modal-sub .name {
+            font-weight: 700;
+            color: #c43a6a;
+        }
+
+        .modal-btn {
+            background: linear-gradient(135deg, #ff6b9d, #d43f6b);
+            border: none;
+            border-radius: 40px;
+            padding: 14px 44px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            letter-spacing: 0.5px;
+            box-shadow: 0 8px 28px rgba(255, 107, 157, 0.35);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .modal-btn:active {
+            transform: scale(0.94);
+        }
+
+        .modal-confetti {
+            position: absolute;
+            font-size: 24px;
+            pointer-events: none;
+            animation: confettiFall 4s linear infinite;
+            opacity: 0.5;
+        }
+
+        .modal-confetti:nth-child(1) {
+            left: 8%;
+            animation-delay: 0.2s;
+            font-size: 20px;
+        }
+        .modal-confetti:nth-child(2) {
+            left: 20%;
+            animation-delay: 1.4s;
+            font-size: 28px;
+        }
+        .modal-confetti:nth-child(3) {
+            left: 35%;
+            animation-delay: 0.8s;
+            font-size: 16px;
+        }
+        .modal-confetti:nth-child(4) {
+            left: 50%;
+            animation-delay: 2.1s;
+            font-size: 32px;
+        }
+        .modal-confetti:nth-child(5) {
+            left: 65%;
+            animation-delay: 0.5s;
+            font-size: 18px;
+        }
+        .modal-confetti:nth-child(6) {
+            left: 78%;
+            animation-delay: 1.8s;
+            font-size: 26px;
+        }
+        .modal-confetti:nth-child(7) {
+            left: 90%;
+            animation-delay: 3.2s;
+            font-size: 22px;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-120px) rotate(0deg);
+                opacity: 0.0;
+            }
+            15% {
+                opacity: 0.6;
+            }
+            85% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(400px) rotate(720deg);
+                opacity: 0.0;
+            }
+        }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 600px) {
+            .main-container {
+                padding: 26px 16px 32px;
+                border-radius: 32px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+            .header .sub {
+                font-size: 14px;
+            }
+
+            .cell {
+                width: 46px;
+                height: 46px;
+                font-size: 22px;
+                border-radius: 14px;
+            }
+
+            .grid-row {
+                gap: 8px;
+            }
+
+            .cell-number {
+                font-size: 10px;
+                height: 14px;
+            }
+
+            .clues-grid {
+                grid-template-columns: 1fr;
+                gap: 2px;
+            }
+
+            .clue-item {
+                font-size: 13px;
+                padding: 3px 0;
+            }
+
+            .modal-card {
+                padding: 34px 24px 30px;
+                border-radius: 40px;
+            }
+
+            .modal-big-text {
+                font-size: 36px;
+                letter-spacing: 2px;
+            }
+
+            .modal-title {
+                font-size: 18px;
+            }
+
+            .modal-btn {
+                padding: 12px 32px;
+                font-size: 16px;
+            }
+
+            .row-separator .line {
+                width: 24px;
+            }
+
+            .progress-text {
+                font-size: 12px;
+                min-width: 40px;
+            }
+
+            .reset-btn {
+                padding: 6px 14px;
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .cell {
+                width: 38px;
+                height: 38px;
+                font-size: 18px;
+                border-radius: 12px;
+            }
+
+            .grid-row {
+                gap: 6px;
+            }
+
+            .main-container {
+                padding: 18px 10px 24px;
+                border-radius: 24px;
+            }
+
+            .header h1 {
+                font-size: 18px;
+            }
+
+            .modal-big-text {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ====== Floating Hearts Background ====== -->
+    <div class="hearts-container" aria-hidden="true">
+        <span class="heart-float">❤️</span>
+        <span class="heart-float">💕</span>
+        <span class="heart-float">❤️</span>
+        <span class="heart-float">💖</span>
+        <span class="heart-float">❤️</span>
+        <span class="heart-float">💕</span>
+        <span class="heart-float">❤️</span>
+        <span class="heart-float">💖</span>
+        <span class="heart-float">❤️</span>
+        <span class="heart-float">💕</span>
+    </div>
+
+    <!-- ====== Main Container ====== -->
+    <div class="main-container" role="main">
+
+        <!-- Header -->
+        <header class="header">
+            <h1>💕 Кроссворд для Алёны 💕</h1>
+            <p class="sub">
+                <span>Алёна</span>, собери все буквы и узнай секрет!
+            </p>
+        </header>
+
+        <!-- Crossword Grid -->
+        <div class="crossword-grid" id="crosswordGrid">
+            <!-- Row 1: Я Т Е Б Я -->
+            <div class="grid-row" id="row1">
+                <div class="cell-wrapper" data-index="0">
+                    <span class="cell-number">1</span>
+                    <div class="cell" data-index="0" role="button" aria-label="Клетка 1"></div>
+                </div>
+                <div class="cell-wrapper" data-index="1">
+                    <span class="cell-number">2</span>
+                    <div class="cell" data-index="1" role="button" aria-label="Клетка 2"></div>
+                </div>
+                <div class="cell-wrapper" data-index="2">
+                    <span class="cell-number">3</span>
+                    <div class="cell" data-index="2" role="button" aria-label="Клетка 3"></div>
+                </div>
+                <div class="cell-wrapper" data-index="3">
+                    <span class="cell-number">4</span>
+                    <div class="cell" data-index="3" role="button" aria-label="Клетка 4"></div>
+                </div>
+                <div class="cell-wrapper" data-index="4">
+                    <span class="cell-number">5</span>
+                    <div class="cell" data-index="4" role="button" aria-label="Клетка 5"></div>
+                </div>
+            </div>
+
+            <!-- Separator -->
+            <div class="row-separator">
+                <span class="line"></span>
+                <span>💗</span>
+                <span class="line"></span>
+            </div>
+
+            <!-- Row 2: Л Ю Б Л Ю -->
+            <div class="grid-row" id="row2">
+                <div class="cell-wrapper" data-index="5">
+                    <span class="cell-number">6</span>
+                    <div class="cell" data-index="5" role="button" aria-label="Клетка 6"></div>
+                </div>
+                <div class="cell-wrapper" data-index="6">
+                    <span class="cell-number">7</span>
+                    <div class="cell" data-index="6" role="button" aria-label="Клетка 7"></div>
+                </div>
+                <div class="cell-wrapper" data-index="7">
+                    <span class="cell-number">8</span>
+                    <div class="cell" data-index="7" role="button" aria-label="Клетка 8"></div>
+                </div>
+                <div class="cell-wrapper" data-index="8">
+                    <span class="cell-number">9</span>
+                    <div class="cell" data-index="8" role="button" aria-label="Клетка 9"></div>
+                </div>
+                <div class="cell-wrapper" data-index="9">
+                    <span class="cell-number">10</span>
+                    <div class="cell" data-index="9" role="button" aria-label="Клетка 10"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Clues -->
+        <section class="clues-section">
+            <div class="clues-title">✨ Подсказки ✨</div>
+            <div class="clues-grid" id="cluesContainer">
+                <!-- Filled by JS -->
+            </div>
+        </section>
+
+        <!-- Progress -->
+        <div class="progress-section">
+            <button class="reset-btn" id="resetBtn" aria-label="Сбросить прогресс">
+                🔄 Сбросить
+            </button>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progressFill" style="width:0%;"></div>
+            </div>
+            <span class="progress-text" id="progressText">0 / 10</span>
+        </div>
+
+    </div>
+
+    <!-- ====== Hidden input for mobile ====== -->
+    <input type="text" id="hiddenInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-hidden="true" />
+
+    <!-- ====== Modal ====== -->
+    <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-label="Поздравление">
+        <div class="modal-card">
+            <span class="modal-confetti">💖</span>
+            <span class="modal-confetti">❤️</span>
+            <span class="modal-confetti">💕</span>
+            <span class="modal-confetti">💗</span>
+            <span class="modal-confetti">❤️</span>
+            <span class="modal-confetti">💖</span>
+            <span class="modal-confetti">💕</span>
+
+            <div class="modal-hearts">💕❤️💕</div>
+            <div class="modal-title">
+                <strong>Зайка</strong>, ты справилась! 🎉
+            </div>
+            <div class="modal-big-text">
+                Я ТЕБЯ ЛЮБЛЮ
+            </div>
+            <div class="modal-sub">
+                💗 Ты — моё самое большое счастье, <span class="name">котик</span>! 💗
+            </div>
+            <button class="modal-btn" id="modalCloseBtn">❤️ Закрыть ❤️</button>
+        </div>
+    </div>
+
+    <!-- ====== JavaScript ====== -->
+    <script>
+        (function() {
+            'use strict';
+
+            // ---------- DATA ----------
+            const LETTERS = ['Я', 'Т', 'Е', 'Б', 'Я', 'Л', 'Ю', 'Б', 'Л', 'Ю'];
+            const CLUES = [
+                'Первая буква самой важной фразы, которую я говорю тебе',
+                'Первая буква в слове «талантливая»',
+                'Буква, которая есть в слове «нежность»',
+                'Первая буква слова «бесконечная»',
+                'Последняя буква в слове «моя»',
+                'Первая буква слова «любовь»',
+                'Первая буква слова «юная»',
+                'Первая буква слова «бесценная»',
+                'Седьмая буква в слове «зажигалочка»',
+                'Первая буква слова «юбилей»'
+            ];
+
+            // ---------- DOM REFS ----------
+            const cells = document.querySelectorAll('.cell');
+            const cluesContainer = document.getElementById('cluesContainer');
+            const progressFill = document.getElementById('progressFill');
+            const progressText = document.getElementById('progressText');
+            const resetBtn = document.getElementById('resetBtn');
+            const modalOverlay = document.getElementById('modalOverlay');
+            const modalCloseBtn = document.getElementById('modalCloseBtn');
+            const hiddenInput = document.getElementById('hiddenInput');
+
+            // ---------- STATE ----------
+            let filled = new Array(10).fill(false);
+            let selectedIndex = 0; // current cell in focus
+
+            // ---------- LOAD / SAVE ----------
+            function loadState() {
+                try {
+                    const saved = localStorage.getItem('crossword_love_alena');
+                    if (saved) {
+                        const parsed = JSON.parse(saved);
+                        if (Array.isArray(parsed) && parsed.length === 10) {
+                            filled = parsed;
+                            return;
+                        }
+                    }
+                } catch (_) { /* ignore */ }
+                filled = new Array(10).fill(false);
+            }
+
+            function saveState() {
+                try {
+                    localStorage.setItem('crossword_love_alena', JSON.stringify(filled));
+                } catch (_) { /* ignore */ }
+            }
+
+            // ---------- RENDER ----------
+            function render() {
+                cells.forEach((cell, index) => {
+                    const isFilled = filled[index];
+                    if (isFilled) {
+                        cell.textContent = LETTERS[index];
+                        cell.classList.add('filled');
+                    } else {
+                        cell.textContent = '';
+                        cell.classList.remove('filled');
+                    }
+                });
+
+                // Update clues
+                const clueItems = cluesContainer.querySelectorAll('.clue-item');
+                clueItems.forEach((item, index) => {
+                    if (filled[index]) {
+                        item.classList.add('solved');
+                    } else {
+                        item.classList.remove('solved');
+                    }
+                });
+
+                // Progress
+                const count = filled.filter(Boolean).length;
+                const pct = (count / 10) * 100;
+                progressFill.style.width = pct + '%';
+                progressText.textContent = count + ' / 10';
+
+                saveState();
+
+                if (count === 10) {
+                    showModal();
+                }
+            }
+
+            // ---------- BUILD CLUES ----------
+            function buildClues() {
+                cluesContainer.innerHTML = '';
+                CLUES.forEach((clue, index) => {
+                    const div = document.createElement('div');
+                    div.className = 'clue-item';
+                    div.setAttribute('data-index', index);
+                    div.innerHTML = `
+                        <span class="num">${index+1}.</span>
+                        <span class="text">${clue}</span>
+                    `;
+                    div.addEventListener('click', () => {
+                        selectCell(index);
+                        focusInput();
+                    });
+                    div.addEventListener('touchstart', (e) => {
+                        // to avoid double tap on mobile, just select
+                        selectCell(index);
+                        focusInput();
+                    }, { passive: true });
+                    cluesContainer.appendChild(div);
+                });
+            }
+
+            // ---------- CELL SELECTION ----------
+            function selectCell(index) {
+                if (index < 0 || index >= cells.length) return;
+                selectedIndex = index;
+                // Remove highlight from all
+                cells.forEach(c => c.classList.remove('highlight'));
+                cells[index].classList.add('highlight');
+                // If cell is empty, we can accept input
+                // If filled, we still allow to select (to delete with backspace)
+                // But we need to ensure input is focused.
+            }
+
+            function focusInput() {
+                hiddenInput.focus();
+            }
+
+            // ---------- HANDLE INPUT ----------
+            function handleInput() {
+                const value = hiddenInput.value;
+                if (value.length === 0) return;
+
+                // Take last character
+                const char = value.slice(-1).toUpperCase();
+                // Clear input immediately
+                hiddenInput.value = '';
+
+                // Only letters
+                if (!/[A-ZА-ЯЁ]/.test(char)) return;
+
+                const idx = selectedIndex;
+                if (idx === -1) return;
+
+                // If already filled, ignore
+                if (filled[idx]) return;
+
+                // Check correctness
+                if (char === LETTERS[idx]) {
+                    // Correct
+                    filled[idx] = true;
+                    render();
+                    // Move to next empty cell
+                    const next = findNextEmpty(idx + 1);
+                    if (next !== -1) {
+                        selectCell(next);
+                    } else {
+                        // all filled, modal will appear
+                        selectCell(idx); // keep current
+                    }
+                } else {
+                    // Wrong
+                    const cell = cells[idx];
+                    cell.textContent = char;
+                    cell.classList.add('wrong');
+                    setTimeout(() => {
+                        cell.textContent = '';
+                        cell.classList.remove('wrong');
+                    }, 500);
+                    // keep focus and selected index
+                }
+                focusInput();
+            }
+
+            function findNextEmpty(start) {
+                for (let i = start; i < 10; i++) {
+                    if (!filled[i]) return i;
+                }
+                return -1;
+            }
+
+            function findPrevFilled(start) {
+                for (let i = start; i >= 0; i--) {
+                    if (filled[i]) return i;
+                }
+                return -1;
+            }
+
+            // ---------- HANDLE BACKSPACE (via keydown) ----------
+            function handleKeyDown(e) {
+                const key = e.key;
+                // If modal is open, don't interfere
+                if (modalOverlay.classList.contains('active')) {
+                    if (key === 'Escape') {
+                        hideModal();
+                        e.preventDefault();
+                    }
+                    return;
+                }
+
+                if (key === 'Backspace') {
+                    e.preventDefault();
+                    const idx = selectedIndex;
+                    if (idx === -1) return;
+
+                    if (filled[idx]) {
+                        // Clear current cell
+                        filled[idx] = false;
+                        render();
+                        // Stay on same cell
+                        selectCell(idx);
+                    } else {
+                        // Move to previous filled cell and clear it
+                        const prev = findPrevFilled(idx - 1);
+                        if (prev !== -1) {
+                            filled[prev] = false;
+                            render();
+                            selectCell(prev);
+                        }
+                    }
+                    focusInput();
+                } else if (key === 'ArrowLeft' || key === 'ArrowRight' || key === 'ArrowUp' || key === 'ArrowDown') {
+                    // Allow arrow keys to navigate on desktop
+                    e.preventDefault();
+                    let newIdx = selectedIndex;
+                    if (key === 'ArrowRight') newIdx = Math.min(9, selectedIndex + 1);
+                    if (key === 'ArrowLeft') newIdx = Math.max(0, selectedIndex - 1);
+                    if (key === 'ArrowDown') newIdx = Math.min(9, selectedIndex + 5);
+                    if (key === 'ArrowUp') newIdx = Math.max(0, selectedIndex - 5);
+                    // But if cell is filled, we can still select it for deletion
+                    selectCell(newIdx);
+                    focusInput();
+                } else if (key === 'Enter') {
+                    // Just keep focus
+                    e.preventDefault();
+                    focusInput();
+                }
+            }
+
+            // ---------- MODAL ----------
+            function showModal() {
+                modalOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function hideModal() {
+                modalOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            // ---------- RESET ----------
+            function resetGame() {
+                if (filled.some(Boolean)) {
+                    if (!confirm('Сбросить весь прогресс? Все буквы будут очищены.')) return;
+                }
+                filled = new Array(10).fill(false);
+                render();
+                selectCell(0);
+                focusInput();
+                hideModal();
+            }
+
+            // ---------- INIT ----------
+            function init() {
+                loadState();
+                buildClues();
+                render();
+
+                // Set initial selected
+                const firstEmpty = filled.findIndex(v => !v);
+                const startIdx = firstEmpty !== -1 ? firstEmpty : 0;
+                selectCell(startIdx);
+
+                // Event listeners for input
+                hiddenInput.addEventListener('input', handleInput);
+                hiddenInput.addEventListener('keydown', handleKeyDown);
+
+                // Click on cells
+                cells.forEach((cell, index) => {
+                    cell.addEventListener('click', () => {
+                        selectCell(index);
+                        focusInput();
+                    });
+                    cell.addEventListener('touchstart', () => {
+                        selectCell(index);
+                        focusInput();
+                    }, { passive: true });
+                });
+
+                // Reset button
+                resetBtn.addEventListener('click', resetGame);
+                resetBtn.addEventListener('touchstart', (e) => {
+                    // prevent double tap
+                }, { passive: true });
+
+                // Modal close
+                modalCloseBtn.addEventListener('click', hideModal);
+                modalCloseBtn.addEventListener('touchstart', (e) => {
+                    // prevent double tap
+                }, { passive: true });
+
+                // Click outside modal
+                modalOverlay.addEventListener('click', (e) => {
+                    if (e.target === modalOverlay) {
+                        hideModal();
+                    }
+                });
+
+                // Focus input on page load (after user gesture)
+                document.addEventListener('click', () => {
+                    focusInput();
+                }, { once: true });
+
+                // Also focus when user taps anywhere on the container (except buttons)
+                document.querySelector('.main-container').addEventListener('click', (e) => {
+                    // If click is not on a button or clue, focus input
+                    const target = e.target;
+                    if (!target.closest('button') && !target.closest('.clue-item') && !target.closest('.cell')) {
+                        focusInput();
+                    }
+                });
+
+                // If already complete on load, show modal
+                if (filled.every(Boolean)) {
+                    showModal();
+                }
+
+                // For iOS, ensure input gets focus on first touch
+                document.addEventListener('touchstart', () => {
+                    if (!hiddenInput.matches(':focus')) {
+                        focusInput();
+                    }
+                }, { passive: true });
+            }
+
+            // ---------- START ----------
+            init();
+
+        })();
+    </script>
+
+</body>
+</html>
